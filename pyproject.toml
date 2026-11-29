@@ -1,0 +1,25 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pcwelt-mcp"
+version = "0.1.0"
+description = "Unofficial read-only MCP server for PC-WELT (pcwelt.de) — one of Germany's biggest tech magazines: latest news, search, stories by topic, software downloads, and full article text via the official RSS feed"
+readme = "README.md"
+license = { text = "PolyForm-Noncommercial-1.0.0" }
+requires-python = ">=3.10"
+dependencies = [
+    "mcp<2",
+    "httpx>=0.27",
+]
+authors = [{ name = "Mohammad Abbasi" }]
+
+[project.scripts]
+pcwelt-mcp = "pcwelt_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pcwelt_mcp"]
+
+[tool.pytest.ini_options]
+markers = ["live: tests that hit the real www.pcwelt.de feed"]
